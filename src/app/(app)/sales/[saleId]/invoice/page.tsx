@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState, use, useRef } from 'react';
@@ -71,18 +72,22 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
         if (!ticketRef.current || !sale) return;
         setIsSharing(true);
         try {
+            // Calculamos dimensiones exactas para evitar bordes blancos
+            const width = 300;
+            const height = ticketRef.current.offsetHeight;
+
             const dataUrl = await toPng(ticketRef.current, { 
                 quality: 1.0,
                 backgroundColor: '#ffffff',
                 pixelRatio: 3,
                 fontEmbedCSS: '',
-                width: 300, 
+                width: width,
+                height: height,
                 style: {
                     margin: '0',
                     padding: '0',
                     transform: 'none',
                     borderRadius: '0',
-                    fontFamily: 'Arial, sans-serif'
                 }
             });
             
@@ -120,7 +125,7 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
     if (loading) return (
         <div className="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center gap-4">
             <Loader2 className="animate-spin h-10 w-10 text-primary" />
-            <p className="text-[10px] font-black uppercase tracking-widest opacity-40">Generando Ticket...</p>
+            <p className="text-[10px] font-black uppercase tracking-widest text-black">Generando Ticket...</p>
         </div>
     );
 
@@ -129,8 +134,8 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
             <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mb-2">
                 <AlertTriangle className="h-8 w-8 text-red-500" />
             </div>
-            <h2 className="text-xl font-black uppercase tracking-tighter">Documento no hallado</h2>
-            <p className="text-xs text-muted-foreground max-w-xs">{error}</p>
+            <h2 className="text-xl font-black uppercase tracking-tighter text-black">Documento no hallado</h2>
+            <p className="text-xs text-black max-w-xs">{error}</p>
             <Button onClick={() => router.push('/sales')} className="rounded-xl font-black uppercase mt-4">
                 <ArrowLeft className='mr-2 h-4 w-4' />Volver a Ventas
             </Button>
@@ -141,111 +146,111 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
     const tasaBcv = rates.usd?.usd || 0;
     
     return (
-        <div className="fixed inset-0 z-[100] bg-slate-100 flex flex-col overflow-y-auto print:bg-white print:static print:inset-auto" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>
+        <div className="fixed inset-0 z-[100] bg-slate-50 flex flex-col overflow-y-auto print:bg-white print:static print:inset-auto" style={{ fontFamily: 'Arial, sans-serif' }}>
             
-            {/* BARRA DE ACCIONES ADAPTATIVA */}
-            <div className="w-full bg-white border-b px-4 md:px-6 h-14 flex items-center justify-between shrink-0 print:hidden sticky top-0 z-50 shadow-sm">
-                <Button variant="ghost" onClick={() => router.push('/sales')} className="font-black text-[10px] uppercase text-slate-400 px-2">
-                    <ArrowLeft className="mr-1 md:mr-2 h-4 w-4" /> <span className="hidden xs:inline">Volver</span>
+            {/* BARRA DE ACCIONES RESPONSIVA */}
+            <div className="w-full bg-white border-b px-4 h-14 flex items-center justify-between shrink-0 print:hidden sticky top-0 z-50 shadow-sm">
+                <Button variant="ghost" onClick={() => router.push('/sales')} className="font-black text-[10px] uppercase text-black px-2">
+                    <ArrowLeft className="mr-1 h-4 w-4" /> <span className="hidden xs:inline">Volver</span>
                 </Button>
                 <div className="flex gap-1 md:gap-2">
-                    <Button variant="outline" size="sm" className="h-9 px-3 md:px-4 font-black uppercase text-[10px] rounded-lg border-2" onClick={() => window.print()}>
-                        <Printer className="mr-1 md:mr-2 h-4 w-4" /> <span className="hidden sm:inline">Imprimir</span>
+                    <Button variant="outline" size="sm" className="h-9 px-3 font-black uppercase text-[10px] rounded-lg border-2 border-black" onClick={() => window.print()}>
+                        <Printer className="mr-1 h-4 w-4" /> <span className="hidden sm:inline">Imprimir</span>
                     </Button>
                     <Button 
                         size="sm"
                         onClick={handleShare}
                         disabled={isSharing}
-                        className="h-9 px-3 md:px-4 font-black uppercase text-[10px] rounded-lg bg-emerald-600 hover:bg-emerald-700"
+                        className="h-9 px-3 font-black uppercase text-[10px] rounded-lg bg-black text-white hover:bg-slate-800"
                     >
-                        {isSharing ? <Loader2 className="animate-spin h-4 w-4" /> : <Share2 className="mr-1 md:mr-2 h-4 w-4" />} 
+                        {isSharing ? <Loader2 className="animate-spin h-4 w-4" /> : <Share2 className="mr-1 h-4 w-4" />} 
                         <span>Enviar <span className="hidden sm:inline">WhatsApp</span></span>
                     </Button>
                 </div>
             </div>
 
-            <main className="flex-1 p-2 md:p-4 flex justify-center items-start print:p-0 print:block">
-                {/* TICKET DIGITAL COMPACTO (ARIAL) */}
+            <main className="flex-1 p-2 flex justify-center items-start print:p-0 print:block">
+                {/* TICKET DIGITAL ULTRA-COMPACTO (ARIAL + BLACK TEXT) */}
                 <Card 
                     ref={ticketRef}
-                    className="w-[300px] p-2 pt-0 shadow-2xl border-none print:shadow-none print:p-0 print:w-[58mm] print:max-w-none bg-white text-slate-950 rounded-xl print:rounded-none mx-auto overflow-visible"
-                    style={{ fontFamily: 'Arial, sans-serif' }}
+                    className="w-[300px] p-2 pt-0 border-none shadow-none print:shadow-none print:p-0 print:w-[58mm] bg-white text-black rounded-none mx-auto overflow-visible"
+                    style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}
                 >
                     
-                    {/* CABECERA AL TOPE */}
-                    <div className="flex flex-col items-center text-center mb-1 pb-1 pt-0 mt-0">
-                        <div className="mb-0 scale-50 print:scale-40 origin-top h-10 -mt-2">
+                    {/* CABECERA PEGADA AL TOPE */}
+                    <div className="flex flex-col items-center text-center mb-1 pt-0">
+                        <div className="mb-0 scale-50 origin-top h-8 -mt-2">
                             <Logo />
                         </div>
-                        <h1 className="text-[10px] font-black uppercase leading-none print:text-[10pt] mb-0.5">
+                        <h1 className="text-[10px] font-black uppercase leading-none mb-0.5">
                             {store?.name || 'KREA BUSINESS'}
                         </h1>
-                        <p className="text-[8px] font-bold print:text-[7pt] leading-none opacity-80">
+                        <p className="text-[8px] font-bold leading-none">
                             RIF: {store?.rif || 'J-00000000-0'}
                         </p>
                     </div>
 
-                    {/* DATOS DE VENTA */}
-                    <div className="mb-1 border-y border-slate-950 py-1">
-                        <p className="text-[9px] font-black uppercase print:text-[9pt] leading-none text-center">NOTA ENTREGA: {String(sale.invoiceNumber).padStart(6, '0')}</p>
-                        <div className="flex justify-between items-center mt-1 px-0.5 text-[8px] font-black uppercase print:text-[7pt] leading-none opacity-70">
+                    {/* DATOS DE VENTA SÓLIDOS */}
+                    <div className="mb-1 border-y border-black py-1">
+                        <p className="text-[9px] font-black uppercase leading-none text-center">NOTA ENTREGA: {String(sale.invoiceNumber).padStart(6, '0')}</p>
+                        <div className="flex justify-between items-center mt-1 px-0.5 text-[8px] font-black uppercase leading-none">
                             <span>{format(parseISO(String(sale.createdAt)), "dd/MM/yy")}</span>
                             <span>{format(parseISO(String(sale.createdAt)), "HH:mm")}</span>
                         </div>
                     </div>
 
                     {/* CLIENTE */}
-                    <div className="pb-1 mb-1 px-0.5 leading-none">
-                        <span className="text-[9px] font-black uppercase block print:text-[8pt] truncate">{sale.customerName}</span>
-                        <span className="text-[8px] font-bold font-mono print:text-[7pt] opacity-50">{sale.customer?.idNumber || 'V-00000000'}</span>
+                    <div className="pb-1 mb-1 px-0.5 leading-none border-b border-dashed border-black">
+                        <span className="text-[9px] font-black uppercase block truncate">{sale.customerName}</span>
+                        <span className="text-[8px] font-bold font-mono">{sale.customer?.idNumber || 'V-00000000'}</span>
                     </div>
 
-                    {/* LISTADO DE PRODUCTOS ULTRA COMPACTO */}
-                    <div className="mb-2">
-                        <div className="flex justify-between border-b border-slate-200 pb-0.5 mb-1 px-0.5 text-[7px] font-black uppercase print:text-[6pt] opacity-40">
+                    {/* LISTADO DE PRODUCTOS - TODO EN NEGRO */}
+                    <div className="mb-1">
+                        <div className="flex justify-between border-b border-black pb-0.5 mb-1 px-0.5 text-[7px] font-black uppercase">
                             <span>PRODUCTO</span>
                             <span>TOTAL</span>
                         </div>
                         <div className="space-y-1">
                             {sale.items.map((item: any, idx: number) => (
-                                <div key={idx} className="flex flex-col px-0.5 pb-0.5 border-b border-slate-50 last:border-0">
+                                <div key={idx} className="flex flex-col px-0.5 pb-0.5 border-b border-slate-100 last:border-0">
                                     <div className="flex justify-between items-start gap-1">
-                                        <span className="text-[9px] font-bold uppercase leading-tight flex-1 print:text-[8pt]">{item.name}</span>
-                                        <span className="text-[9px] font-black print:text-[8pt] shrink-0">{formatCurrency(item.price * item.quantity)}</span>
+                                        <span className="text-[9px] font-bold uppercase leading-tight flex-1">{item.name}</span>
+                                        <span className="text-[9px] font-black shrink-0">{formatCurrency(item.price * item.quantity)}</span>
                                     </div>
-                                    <div className="flex justify-between text-[8px] font-bold text-slate-500 print:text-[7pt] leading-none mt-0.5">
-                                        <span>CANT: <span className="text-slate-950 font-black">{item.quantity}</span></span>
-                                        <span className="opacity-60">x {formatCurrency(item.price)}</span>
+                                    <div className="flex justify-between text-[8px] font-bold leading-none mt-0.5">
+                                        <span>CANT: <span className="font-black">{item.quantity}</span></span>
+                                        <span className="font-black">x {formatCurrency(item.price)}</span>
                                     </div>
                                 </div>
                             ))}
                         </div>
                     </div>
 
-                    {/* RESUMEN FINANCIERO */}
-                    <div className="pt-1 border-t border-slate-950 px-0.5 leading-tight space-y-0.5">
-                        <div className="flex justify-between items-center text-[8px] font-bold uppercase print:text-[7pt] opacity-60">
+                    {/* RESUMEN FINANCIERO CORTO */}
+                    <div className="pt-1 border-t border-black px-0.5 leading-tight space-y-0.5">
+                        <div className="flex justify-between items-center text-[8px] font-black uppercase">
                             <span>SUBTOTAL</span>
                             <span>{formatCurrency((sale.subtotals?.general || 0) + (sale.subtotals?.exempt || 0))}</span>
                         </div>
-                        <div className="flex justify-between items-end">
-                            <span className="text-[10px] font-black uppercase print:text-[9pt]">TOTAL Bs.</span>
-                            <span className="text-xl font-black tracking-tighter leading-none print:text-[16pt]">{formatCurrency(sale.totalAmount)}</span>
+                        <div className="flex justify-between items-end py-0.5">
+                            <span className="text-[10px] font-black uppercase">TOTAL Bs.</span>
+                            <span className="text-xl font-black tracking-tighter leading-none">{formatCurrency(sale.totalAmount)}</span>
                         </div>
-                        <div className="flex justify-between items-center pt-1 mt-0.5 border-t border-dashed border-slate-300">
-                            <span className="text-[8px] font-black uppercase text-slate-500 print:text-[7pt]">REF. USD</span>
-                            <span className="text-[10px] font-black text-slate-950 print:text-[9pt]">$ {(sale.totalAmount / (tasaBcv || 1)).toFixed(2)}</span>
+                        <div className="flex justify-between items-center pt-1 border-t border-dashed border-black">
+                            <span className="text-[8px] font-black uppercase">REF. USD (BCV)</span>
+                            <span className="text-[10px] font-black">$ {(sale.totalAmount / (tasaBcv || 1)).toFixed(2)}</span>
                         </div>
                     </div>
 
-                    {/* PIE DE PÁGINA */}
-                    <div className="mt-3 text-center pb-0.5">
-                        <div className="border-t border-slate-950 p-1 mx-0.5">
-                            <p className="text-[9px] font-black text-slate-950 uppercase leading-tight print:text-[8pt]">
-                                DOCUMENTO NO VÁLIDO<br/>COMO FACTURA FISCAL.
+                    {/* PIE DE PÁGINA REFORZADO */}
+                    <div className="mt-2 text-center pb-1">
+                        <div className="border-2 border-black p-1 mx-0.5">
+                            <p className="text-[9px] font-black uppercase leading-tight">
+                                ESTE DOCUMENTO NO ES VÁLIDO<br/>COMO FACTURA FISCAL.
                             </p>
                         </div>
-                        <p className="text-[7px] font-bold uppercase print:text-[6pt] mt-1 opacity-30 italic">
+                        <p className="text-[7px] font-black uppercase mt-1 italic">
                             KREA BUSINESS SUITE
                         </p>
                     </div>
@@ -265,9 +270,8 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
                         width: 58mm;
                         -webkit-print-color-adjust: exact;
                         color: black !important;
-                        font-family: Arial, Helvetica, sans-serif !important;
                     }
-                    header, nav, aside, button, .print\\:hidden, .bottom-nav { 
+                    header, nav, aside, button, .print\\:hidden { 
                         display: none !important; 
                     }
                     main { 
@@ -276,9 +280,7 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
                         width: 58mm !important; 
                         display: block !important;
                     }
-                    * {
-                        color-adjust: exact;
-                    }
+                    .bottom-nav { display: none !important; }
                 }
             `}</style>
         </div>
