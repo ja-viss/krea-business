@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -27,6 +28,7 @@ export function SideNav() {
   const pathname = usePathname();
   const { toast } = useToast();
   const [isGlobalAdmin, setIsGlobalAdmin] = useState(false);
+  const [userRole, setUserRole] = useState<string | null>(null);
   const [enabledModules, setEnabledModules] = useState<any>(null);
   const [mounted, setMounted] = useState(false);
   const [isMaintenanceDialogOpen, setIsMaintenanceDialogOpen] = useState(false);
@@ -35,6 +37,7 @@ export function SideNav() {
 
   useEffect(() => {
     setIsGlobalAdmin(localStorage.getItem('isGlobalAdmin') === 'true');
+    setUserRole(localStorage.getItem('userRole'));
     const modulesRaw = localStorage.getItem('enabledModules');
     if (modulesRaw) {
         setEnabledModules(JSON.parse(modulesRaw));
@@ -44,14 +47,32 @@ export function SideNav() {
 
   if (!mounted) return null;
 
+  // FILTRADO DE SEGURIDAD POR ROL Y MÓDULOS
   const filteredLinks = navLinks.filter(link => {
+    // 1. Acceso de Super Desarrollador (Global)
     if (isGlobalAdmin) {
       return link.isGlobal === true;
     }
+
+    // 2. Ocultar links globales para usuarios de tienda
     if (link.isGlobal) return false;
+
+    // 3. Verificar si el cargo del usuario tiene permiso para este link
+    // Si el usuario es "Administrador Principal", tiene acceso a todo lo que no sea Global
+    if (userRole === 'Administrador Principal') {
+        // Solo verificamos módulos si no es Admin Principal (el Admin ve todo)
+        return true;
+    }
+
+    // 4. Para otros cargos (Vendedor, Almacenista, etc), validar roles permitidos
+    const hasRoleAccess = link.roles.includes(userRole || '');
+    if (!hasRoleAccess) return false;
+
+    // 5. Validar Feature Flags de la empresa
     if (link.moduleKey && enabledModules) {
         if (enabledModules[link.moduleKey] === false) return false;
     }
+
     return true;
   });
 
