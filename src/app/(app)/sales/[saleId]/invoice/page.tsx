@@ -158,10 +158,10 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
             </div>
 
             <main className="flex-1 p-2 flex justify-center items-start print:p-0 print:block">
-                {/* TICKET MAESTRO ULTRA COMPACTO - OPTIMIZADO PARA AHORRO DE PAPEL */}
+                {/* TICKET MAESTRO ULTRA COMPACTO - OPTIMIZADO PARA AHORRO DE PAPEL Y SIN MÁRGENES LATERALES */}
                 <Card 
                     ref={ticketRef}
-                    className="w-[280px] p-3 pt-1 border-[4px] border-black shadow-2xl print:shadow-none print:p-0 print:w-[58mm] print:border-none bg-white text-black rounded-none mx-auto overflow-visible"
+                    className="w-[280px] p-3 pt-1 border-[4px] border-black shadow-2xl print:shadow-none print:p-0 print:w-full print:border-none bg-white text-black rounded-none mx-auto print:mx-0 print:ml-0 overflow-visible"
                     style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}
                 >
                     
@@ -239,16 +239,16 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
                             <span className="text-[20px] font-black tracking-tighter leading-none">Bs. {formatCurrency(sale.totalAmount)}</span>
                         </div>
 
-                        {/* DETALLE DE PAGO Y VUELTO - SOLICITADO */}
+                        {/* DETALLE DE PAGO Y VUELTO */}
                         {payment && (
                             <div className="pt-1 border-t border-dashed border-black mt-1 space-y-0.5">
                                 <div className="flex justify-between items-center text-[9px] font-black uppercase">
-                                    <span>PAGADO EN {payment.currency} ({payment.method})</span>
+                                    <span>PAGO EN {payment.currency} ({payment.method})</span>
                                     <span>{payment.currency === 'USD' ? '$' : ''} {payment.amountReceived?.toLocaleString() || payment.amount.toLocaleString()}</span>
                                 </div>
                                 {payment.changeGiven > 0 && (
                                     <div className="flex justify-between items-center text-[9px] font-black uppercase text-red-600">
-                                        <span>VUELTO ENTREGADO ({payment.currency})</span>
+                                        <span>VUELTO ({payment.currency})</span>
                                         <span>{payment.currency === 'USD' ? '$' : ''} {payment.changeGiven.toLocaleString()}</span>
                                     </div>
                                 )}
@@ -284,14 +284,14 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
             <style jsx global>{`
                 @media print {
                     @page { 
-                        margin: 0; 
-                        size: 58mm auto; 
+                        margin: 0 !important; 
+                        size: auto; 
                     }
                     body { 
                         background: white !important; 
                         padding: 0 !important; 
                         margin: 0 !important; 
-                        width: 58mm;
+                        width: 100% !important;
                         -webkit-print-color-adjust: exact;
                         color: black !important;
                     }
@@ -301,7 +301,7 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
                     main { 
                         padding: 0 !important; 
                         margin: 0 !important; 
-                        width: 58mm !important; 
+                        width: 100% !important; 
                         display: block !important;
                     }
                 }

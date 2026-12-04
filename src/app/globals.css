@@ -50,7 +50,6 @@
   body {
     @apply bg-[#f8fafc] text-foreground antialiased selection:bg-primary/10 font-sans text-[16px] leading-relaxed;
     min-height: 100dvh;
-    /* Eliminado overflow: hidden para permitir el desplazamiento natural */
   }
   
   input, textarea, select {
@@ -74,8 +73,24 @@
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
 @media print {
-    @page { margin: 0; size: 80mm auto; }
-    body { background: white !important; font-family: 'Courier New', Courier, monospace !important; margin: 0; padding: 0; width: 80mm; }
-    header, nav, aside, button, .print\:hidden, .bottom-nav { display: none !important; }
-    main { padding: 0 !important; margin: 0 !important; width: 80mm !important; }
+    @page { 
+      margin: 0 !important; 
+      size: auto; 
+    }
+    body { 
+      background: white !important; 
+      margin: 0 !important; 
+      padding: 0 !important; 
+      width: 100% !important; 
+      color: black !important;
+      -webkit-print-color-adjust: exact;
+    }
+    header, nav, aside, button, .print\:hidden, .bottom-nav { 
+      display: none !important; 
+    }
+    main { 
+      padding: 0 !important; 
+      margin: 0 !important; 
+      width: 100% !important; 
+    }
 }
