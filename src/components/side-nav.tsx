@@ -30,7 +30,6 @@ export function SideNav() {
   const [userRole, setUserRole] = useState<string | null>(null);
   const [enabledModules, setEnabledModules] = useState<any>(null);
   const [mounted, setMounted] = useState(false);
-  const [isMaintenanceDialogOpen, setIsMaintenanceDialogOpen] = useState(false);
   const [isMaintenanceActive, setIsMaintenanceActive] = useState(false);
   const [isTogglingMaintenance, setIsTogglingMaintenance] = useState(false);
 
@@ -56,16 +55,16 @@ export function SideNav() {
     // 2. Ocultar links globales para usuarios de tienda
     if (link.isGlobal) return false;
 
-    // 3. REGLA MAESTRA: El Administrador Principal de la empresa VE TODO lo que no sea Global
+    // 3. REGLA MAESTRA: El Administrador Principal VE TODO lo que no sea Global
     if (userRole === 'Administrador Principal') {
         return true;
     }
 
-    // 4. Para otros cargos (Vendedor, Almacenista, etc), validar roles permitidos
+    // 4. Para otros cargos, validar roles permitidos
     const hasRoleAccess = link.roles.includes(userRole || '');
     if (!hasRoleAccess) return false;
 
-    // 5. Validar Feature Flags de la empresa (Si el módulo está apagado a nivel raíz)
+    // 5. Validar Feature Flags de la empresa
     if (link.moduleKey && enabledModules) {
         if (enabledModules[link.moduleKey] === false) return false;
     }
@@ -74,22 +73,6 @@ export function SideNav() {
   });
 
   const categories = Array.from(new Set(filteredLinks.map(l => l.category || 'General')));
-
-  const confirmMaintenance = async () => {
-    setIsTogglingMaintenance(true);
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setIsMaintenanceActive(!isMaintenanceActive);
-    setIsTogglingMaintenance(false);
-    setIsMaintenanceDialogOpen(false);
-    
-    toast({
-        title: !isMaintenanceActive ? "SISTEMA PAUSADO" : "SISTEMA ONLINE",
-        description: !isMaintenanceActive 
-            ? "El modo mantenimiento global ha sido activado."
-            : "La plataforma Krea Business vuelve a estar operativa.",
-        variant: !isMaintenanceActive ? "destructive" : "default"
-    });
-  };
 
   return (
     <TooltipProvider>
@@ -126,56 +109,6 @@ export function SideNav() {
                 </div>
             ))}
         </nav>
-
-        {isGlobalAdmin && (
-            <div className="px-4 mt-8 pt-4 border-t group-data-[collapsible=icon]:hidden">
-                <button
-                    onClick={() => setIsMaintenanceDialogOpen(true)}
-                    disabled={isTogglingMaintenance}
-                    className={cn(
-                        "w-full flex items-center justify-between gap-3 rounded-xl p-3 transition-all border-2 border-dashed",
-                        isMaintenanceActive 
-                            ? "bg-red-500 text-white border-red-600 shadow-lg animate-pulse" 
-                            : "bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100"
-                    )}
-                >
-                    <div className="flex items-center gap-2">
-                        <Zap className={cn("h-4 w-4", isMaintenanceActive ? "fill-white" : "fill-amber-500")} />
-                        <div className="text-left">
-                            <p className="text-[10px] font-black uppercase leading-none">Mantenimiento</p>
-                            <p className="text-[9px] font-bold opacity-80">{isMaintenanceActive ? 'SISTEMA PAUSADO' : 'SISTEMA ONLINE'}</p>
-                        </div>
-                    </div>
-                    {isTogglingMaintenance && <Loader2 className="h-4 w-4 animate-spin" />}
-                </button>
-
-                <AlertDialog open={isMaintenanceDialogOpen} onOpenChange={setIsMaintenanceDialogOpen}>
-                    <AlertDialogContent className="border-4 border-amber-500">
-                        <AlertDialogHeader>
-                            <div className="flex items-center gap-3 mb-2">
-                                <ShieldAlert className="h-8 w-8 text-amber-600" />
-                                <AlertDialogTitle className="text-2xl font-black uppercase tracking-tighter">Confirmación Maestra</AlertDialogTitle>
-                            </div>
-                            <AlertDialogDescription className="text-base font-bold text-foreground">
-                                {isMaintenanceActive 
-                                    ? "¿Deseas reactivar el acceso global?" 
-                                    : "Estás a punto de activar el MODO MANTENIMIENTO GLOBAL. Esto cerrará el acceso a todos los usuarios."
-                                }
-                            </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter className="mt-4">
-                            <AlertDialogCancel className="font-bold">Cancelar</AlertDialogCancel>
-                            <AlertDialogAction 
-                                onClick={confirmMaintenance} 
-                                className={cn("font-black uppercase", isMaintenanceActive ? "bg-green-600" : "bg-red-600")}
-                            >
-                                {isMaintenanceActive ? "Restaurar" : "Pausar"}
-                            </AlertDialogAction>
-                        </AlertDialogFooter>
-                    </AlertDialogContent>
-                </AlertDialog>
-            </div>
-        )}
       </div>
     </TooltipProvider>
   );

@@ -303,7 +303,7 @@ export default function NewSalePage() {
                                                         </button>
                                                     </div>
                                                 </TableCell>
-                                                <TableCell className="text-right pr-3 md:pr-6 font-black text-[12px] md:text-[15px] text-slate-900 tracking-tighter">
+                                                <TableCell className="text-right pr-3 md:pr-6 font-black text-[12px] md:text-[15px] text-primary tracking-tighter">
                                                     {currentItem ? formatCurrency(currentItem.price * currentItem.quantity * (1 + (currentItem.taxRate || 0))) : '0,00'}
                                                 </TableCell>
                                                 <TableCell className="pr-2 text-right">
@@ -333,20 +333,20 @@ export default function NewSalePage() {
 
                 {/* LIQUIDACIÓN Y PAGO */}
                 <div className="lg:col-span-5 flex flex-col gap-4 sticky top-6">
-                    {/* TOTALES COMPACTOS - ALTO CONTRASTE */}
-                    <Card className="rounded-2xl bg-black border-4 border-black overflow-hidden shadow-2xl">
+                    {/* TOTALES COMPACTOS - ALTO CONTRASTE MODIFICADO */}
+                    <Card className="rounded-2xl bg-white border-2 border-slate-200 overflow-hidden shadow-xl">
                         <CardContent className="p-4 grid grid-cols-3 gap-0 text-center">
-                             <div className="flex flex-col border-r border-white/10 py-1">
-                                <span className="text-[8px] font-black uppercase text-white/50 mb-1">Bolívares</span>
-                                <span className="text-sm md:text-xl font-black tracking-tighter text-white">Bs. {formatCurrency(totals.ves)}</span>
+                             <div className="flex flex-col border-r border-slate-100 py-1">
+                                <span className="text-[8px] font-black uppercase text-slate-400 mb-1">Bolívares</span>
+                                <span className="text-sm md:text-xl font-black tracking-tighter text-primary">Bs. {formatCurrency(totals.ves)}</span>
                              </div>
-                             <div className="flex flex-col border-r border-white/10 py-1">
-                                <span className="text-[8px] font-black uppercase text-primary mb-1">Dólares</span>
+                             <div className="flex flex-col border-r border-slate-100 py-1">
+                                <span className="text-[8px] font-black uppercase text-slate-400 mb-1">Dólares</span>
                                 <span className="text-sm md:text-xl font-black tracking-tighter text-primary">${formatCurrency(totals.usd)}</span>
                              </div>
                              <div className="flex flex-col py-1">
-                                <span className="text-[8px] font-black uppercase text-white/50 mb-1">Pesos</span>
-                                <span className="text-sm md:text-xl font-black tracking-tighter text-slate-300">{totals.cop.toLocaleString()}</span>
+                                <span className="text-[8px] font-black uppercase text-slate-400 mb-1">Pesos</span>
+                                <span className="text-sm md:text-xl font-black tracking-tighter text-primary">{totals.cop.toLocaleString()}</span>
                              </div>
                         </CardContent>
                     </Card>
@@ -418,7 +418,7 @@ export default function NewSalePage() {
                                         <div className="flex-1 space-y-2">
                                             <div className="bg-primary/10 p-2 rounded-xl border-l-4 border-primary">
                                                 <p className="text-[8px] font-black uppercase text-primary leading-none">Neto a Liquidar</p>
-                                                <p className="text-xl font-black leading-none mt-1">Bs. {formatCurrency(totals.ves)}</p>
+                                                <p className="text-xl font-black leading-none mt-1 text-primary">Bs. {formatCurrency(totals.ves)}</p>
                                             </div>
                                             <Input 
                                                 placeholder="Ref. Confirmación" 
@@ -449,7 +449,7 @@ export default function NewSalePage() {
                                                 <Label className="text-[9px] font-black uppercase opacity-60 ml-1">Monto Recibido</Label>
                                                 <Input 
                                                     type="number" 
-                                                    className="h-12 text-2xl font-black bg-white rounded-xl border-2" 
+                                                    className="h-12 text-2xl font-black bg-white rounded-xl border-2 text-primary" 
                                                     {...form.register('amountReceived')}
                                                 />
                                             </div>
@@ -467,7 +467,7 @@ export default function NewSalePage() {
                                         <p className="text-[10px] font-black uppercase text-slate-600">Validación de Transacción {watchMethod}</p>
                                         <Input 
                                             placeholder="Nº de Referencia / Ticket" 
-                                            className="h-11 text-sm text-center font-black bg-white border-2 border-slate-200 rounded-xl"
+                                            className="h-11 text-sm text-center font-black bg-white border-2 border-slate-200 rounded-xl text-primary"
                                             {...form.register('referenceNumber')}
                                         />
                                     </div>

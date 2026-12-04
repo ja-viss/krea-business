@@ -43,7 +43,7 @@ export function ProductSearch({ onProductSelect, inputRef }: ProductSearchProps)
       setLoading(true);
       try {
         const storeId = localStorage.getItem('storeId');
-        // Optimización: Usar endpoint de búsqueda rápida si existe, sino el general filtrado
+        // Optimización: Usar endpoint de búsqueda rápida
         const response = await fetch(`/api/products?storeId=${storeId}&search=${encodeURIComponent(searchQuery)}`);
         if (response.ok) {
           const data = await response.json();
@@ -158,7 +158,7 @@ export function ProductSearch({ onProductSelect, inputRef }: ProductSearchProps)
                 </div>
                 <div className='text-right shrink-0'>
                     <div className='flex flex-col items-end'>
-                        <span className='font-black text-black text-lg tracking-tighter'>Bs. {product.price.toLocaleString('es-VE', { minimumFractionDigits: 2 })}</span>
+                        <span className='font-black text-primary text-lg tracking-tighter'>Bs. {product.price.toLocaleString('es-VE', { minimumFractionDigits: 2 })}</span>
                         <span className='text-[9px] font-bold text-muted-foreground uppercase opacity-60'>P.V.P</span>
                     </div>
                 </div>
