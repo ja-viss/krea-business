@@ -230,21 +230,17 @@ export default function NewSalePage() {
   }, [storeConfig, totals]);
 
   return (
-    <div className="flex flex-1 flex-col min-h-screen bg-background pb-safe">
+    <div className="flex flex-1 flex-col min-h-screen bg-[#f8fafc] pb-safe">
        <main className="flex-1 p-2 md:p-6 flex flex-col gap-4">
             <div className="flex items-center justify-between px-2 md:px-0">
                 <div className="flex items-center gap-3">
                     <Button variant="ghost" size="icon" asChild className="rounded-full h-8 w-8"><Link href="/sales"><ChevronLeft className="h-4 w-4" /></Link></Button>
                     <div>
-                        <h2 className="text-lg md:text-xl font-black uppercase tracking-tight text-primary leading-none">Nueva Venta</h2>
+                        <h2 className="text-lg md:text-xl font-black uppercase tracking-tight text-primary leading-none italic">Nueva Venta</h2>
                         <div className="flex items-center gap-1.5 mt-1">
                              <Badge variant="outline" className="text-[8px] font-black uppercase bg-green-50 text-green-600 border-green-200 py-0 h-4">
-                                <Zap className="h-2 w-2 mr-1 fill-green-600" /> POS
+                                <Zap className="h-2 w-2 mr-1 fill-green-600" /> POS CORE
                              </Badge>
-                             <div className="hidden sm:flex items-center gap-1 px-2 py-0.5 rounded-full bg-muted border border-border">
-                                <div className={cn("h-1.5 w-1.5 rounded-full", storeConfig?.pagoMovil?.phone ? "bg-green-500" : "bg-red-500")} />
-                                <span className="text-[7px] font-black uppercase opacity-60">Pago Móvil {storeConfig?.pagoMovil?.phone ? 'OK' : '--'}</span>
-                             </div>
                         </div>
                     </div>
                 </div>
@@ -253,20 +249,19 @@ export default function NewSalePage() {
                         <span className="text-[8px] font-black uppercase opacity-40">Tasa BCV</span>
                         <span className="text-xs md:text-sm font-black text-primary">Bs. {rates.usd?.usd.toFixed(2)}</span>
                     </div>
-                    <Button variant="outline" className="hidden sm:flex rounded-xl border-2 font-black text-xs uppercase h-9"><Monitor className="mr-2 h-4 w-4" /> Visor</Button>
                 </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 flex-1">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 flex-1 items-start">
                 {/* CARRITO Y BÚSQUEDA */}
-                <div className="lg:col-span-7 flex flex-col gap-4">
-                    <Card className='rounded-2xl border-2 shadow-sm overflow-hidden'>
+                <div className="lg:col-span-7 flex flex-col gap-4 relative z-50">
+                    <Card className='rounded-2xl border-2 border-slate-200 shadow-sm relative z-50 overflow-visible'>
                         <CardContent className="p-2 md:p-3">
                             <ProductSearch inputRef={productSearchRef} onProductSelect={handleProductSelect} />
                         </CardContent>
                     </Card>
 
-                    <Card className="rounded-2xl border-2 shadow-sm flex-1 overflow-hidden flex flex-col min-h-[300px]">
+                    <Card className="rounded-2xl border-2 border-slate-200 shadow-sm flex-1 overflow-hidden flex flex-col min-h-[400px] bg-white relative z-0">
                         <CardContent className="p-0 flex-1 flex flex-col">
                             <div className="overflow-x-auto flex-1">
                                 <Table>
@@ -282,49 +277,49 @@ export default function NewSalePage() {
                                         {fields.length > 0 ? fields.map((item, index) => {
                                             const currentItem = watchItems[index];
                                             return (
-                                            <TableRow key={item.id} className="hover:bg-muted/20 border-b group h-14">
+                                            <TableRow key={item.id} className="hover:bg-muted/10 border-b group h-16">
                                                 <TableCell className="pl-4 py-2">
-                                                    <div className='flex flex-col max-w-[120px] md:max-w-none'>
-                                                        <span className='font-black uppercase text-[10px] md:text-[11px] leading-tight truncate'>{item.name}</span>
-                                                        <span className='text-[8px] md:text-[9px] text-muted-foreground font-mono'>Bs. {formatCurrency(item.price)}</span>
+                                                    <div className='flex flex-col max-w-[150px] md:max-w-none'>
+                                                        <span className='font-black uppercase text-[11px] md:text-[12px] leading-tight truncate text-slate-900'>{item.name}</span>
+                                                        <span className='text-[9px] md:text-[10px] text-muted-foreground font-mono'>Unit: Bs. {formatCurrency(item.price)}</span>
                                                     </div>
                                                 </TableCell>
                                                 <TableCell className='text-center px-1'>
-                                                    <div className="flex items-center justify-center gap-1">
+                                                    <div className="flex items-center justify-center gap-2">
                                                         <button 
                                                             type="button"
-                                                            className="h-6 w-6 md:h-7 md:w-7 flex items-center justify-center rounded-full border-2 bg-white active:scale-90 transition-transform"
+                                                            className="h-7 w-7 flex items-center justify-center rounded-full border-2 bg-white active:scale-90 transition-transform shadow-sm hover:bg-red-50"
                                                             onClick={() => handleAdjustQuantity(index, -1)}
                                                         >
-                                                            <Minus className="h-3 w-3" />
+                                                            <Minus className="h-3 w-3 text-red-500" />
                                                         </button>
-                                                        <span className="w-6 text-center font-black text-[10px] md:text-sm">{currentItem.quantity}</span>
+                                                        <span className="w-8 text-center font-black text-xs md:text-sm">{currentItem.quantity}</span>
                                                         <button 
                                                             type="button"
-                                                            className="h-6 w-6 md:h-7 md:w-7 flex items-center justify-center rounded-full border-2 border-primary/20 text-primary bg-white active:scale-90 transition-transform"
+                                                            className="h-7 w-7 flex items-center justify-center rounded-full border-2 border-primary/20 text-primary bg-white active:scale-90 transition-transform shadow-sm hover:bg-primary/5"
                                                             onClick={() => handleAdjustQuantity(index, 1)}
                                                         >
                                                             <Plus className="h-3 w-3" />
                                                         </button>
                                                     </div>
                                                 </TableCell>
-                                                <TableCell className="text-right pr-2 md:pr-6 font-black text-[11px] md:text-sm text-slate-800">
+                                                <TableCell className="text-right pr-3 md:pr-6 font-black text-[12px] md:text-[15px] text-slate-900 tracking-tighter">
                                                     {currentItem ? formatCurrency(currentItem.price * currentItem.quantity * (1 + (currentItem.taxRate || 0))) : '0,00'}
                                                 </TableCell>
                                                 <TableCell className="pr-2 text-right">
-                                                    <button type="button" className="text-muted-foreground hover:text-red-600 transition-colors" onClick={() => remove(index)}>
-                                                        <X className="h-3.5 w-3.5" />
+                                                    <button type="button" className="text-slate-300 hover:text-red-600 transition-colors" onClick={() => remove(index)}>
+                                                        <X className="h-4 w-4" />
                                                     </button>
                                                 </TableCell>
                                             </TableRow>
                                         )}) : (
                                             <TableRow>
-                                                <TableCell colSpan={4} className='h-48 text-center'>
-                                                    <div className="flex flex-col items-center gap-3 opacity-20">
-                                                        <div className="p-4 bg-muted rounded-full">
-                                                            <ShoppingCart className="h-8 w-8" />
+                                                <TableCell colSpan={4} className='h-60 text-center'>
+                                                    <div className="flex flex-col items-center gap-3 opacity-10">
+                                                        <div className="p-6 bg-muted rounded-full">
+                                                            <ShoppingCart className="h-12 w-12" />
                                                         </div>
-                                                        <p className="font-black uppercase text-[9px] tracking-[0.2em]">Caja vacía</p>
+                                                        <p className="font-black uppercase text-[10px] tracking-[0.3em]">Caja vacía</p>
                                                     </div>
                                                 </TableCell>
                                             </TableRow>
@@ -337,27 +332,27 @@ export default function NewSalePage() {
                 </div>
 
                 {/* LIQUIDACIÓN Y PAGO */}
-                <div className="lg:col-span-5 flex flex-col gap-4">
-                    {/* TOTALES COMPACTOS */}
-                    <Card className="rounded-2xl bg-white border-2 border-primary/10 overflow-hidden shadow-md">
-                        <CardContent className="p-3 grid grid-cols-3 gap-1 text-center">
-                             <div className="flex flex-col border-r">
-                                <span className="text-[8px] font-black uppercase text-muted-foreground">Bolívares</span>
-                                <span className="text-sm md:text-base font-black tracking-tighter text-slate-900">Bs. {formatCurrency(totals.ves)}</span>
+                <div className="lg:col-span-5 flex flex-col gap-4 sticky top-6">
+                    {/* TOTALES COMPACTOS - ALTO CONTRASTE */}
+                    <Card className="rounded-2xl bg-black border-4 border-black overflow-hidden shadow-2xl">
+                        <CardContent className="p-4 grid grid-cols-3 gap-0 text-center">
+                             <div className="flex flex-col border-r border-white/10 py-1">
+                                <span className="text-[8px] font-black uppercase text-white/50 mb-1">Bolívares</span>
+                                <span className="text-sm md:text-xl font-black tracking-tighter text-white">Bs. {formatCurrency(totals.ves)}</span>
                              </div>
-                             <div className="flex flex-col border-r">
-                                <span className="text-[8px] font-black uppercase text-primary">Dólares</span>
-                                <span className="text-sm md:text-base font-black tracking-tighter text-primary">${formatCurrency(totals.usd)}</span>
+                             <div className="flex flex-col border-r border-white/10 py-1">
+                                <span className="text-[8px] font-black uppercase text-primary mb-1">Dólares</span>
+                                <span className="text-sm md:text-xl font-black tracking-tighter text-primary">${formatCurrency(totals.usd)}</span>
                              </div>
-                             <div className="flex flex-col">
-                                <span className="text-[8px] font-black uppercase text-muted-foreground">Pesos</span>
-                                <span className="text-sm md:text-base font-black tracking-tighter text-slate-700">{totals.cop.toLocaleString()}</span>
+                             <div className="flex flex-col py-1">
+                                <span className="text-[8px] font-black uppercase text-white/50 mb-1">Pesos</span>
+                                <span className="text-sm md:text-xl font-black tracking-tighter text-slate-300">{totals.cop.toLocaleString()}</span>
                              </div>
                         </CardContent>
                     </Card>
 
-                    <Card className="rounded-2xl border-2 shadow-sm flex flex-col">
-                        <CardContent className="p-3 space-y-4">
+                    <Card className="rounded-2xl border-2 border-slate-200 shadow-md flex flex-col bg-white">
+                        <CardContent className="p-4 space-y-5">
                             <div className="flex items-center gap-2">
                                 <div className="flex-1">
                                     <CustomerSearch onCustomerSelect={(c) => {
@@ -367,34 +362,34 @@ export default function NewSalePage() {
                                     }} />
                                 </div>
                                 {selectedCustomer && (
-                                    <Badge className="bg-primary h-11 px-2 rounded-xl gap-1 font-black uppercase text-[9px]">
-                                        <UserCheck className="h-3 w-3" /> {selectedCustomer.name.split(' ')[0]}
-                                        <button onClick={() => setSelectedCustomer(null)} className="ml-1"><X size={10} /></button>
+                                    <Badge className="bg-primary h-11 px-3 rounded-xl gap-2 font-black uppercase text-[10px] shadow-lg shadow-primary/20">
+                                        <UserCheck className="h-4 w-4" /> {selectedCustomer.name.split(' ')[0]}
+                                        <button onClick={() => setSelectedCustomer(null)} className="ml-1 bg-white/20 p-0.5 rounded-full"><X size={10} /></button>
                                     </Badge>
                                 )}
                             </div>
 
-                            <Separator />
+                            <Separator className="opacity-50" />
 
-                            <div className="space-y-2">
-                                <Label className="text-[9px] font-black uppercase text-muted-foreground tracking-widest">Pago</Label>
-                                <div className="grid grid-cols-3 gap-1.5">
+                            <div className="space-y-3">
+                                <Label className="text-[10px] font-black uppercase text-slate-400 tracking-widest ml-1">Modalidad de Pago</Label>
+                                <div className="grid grid-cols-3 gap-2">
                                     {[
-                                        { id: 'Efectivo', icon: Banknote, color: 'text-green-600' },
+                                        { id: 'Efectivo', icon: Banknote, color: 'text-emerald-600' },
                                         { id: 'Pago Móvil', icon: Smartphone, color: 'text-primary' },
                                         { id: 'Tarjeta', icon: CreditCard, color: 'text-blue-600' },
                                         { id: 'Zelle', icon: CheckCircle2, color: 'text-purple-600' },
                                         { id: 'Binance', icon: Coins, color: 'text-amber-500' },
-                                        { id: 'Biopago', icon: ShieldCheck, color: 'text-red-500' },
+                                        { id: 'Biopago', icon: ShieldCheck, color: 'text-red-600' },
                                     ].map((m) => (
                                         <button 
                                             key={m.id}
                                             type="button"
                                             className={cn(
-                                                "h-10 flex flex-col items-center justify-center gap-0.5 rounded-xl transition-all border-2 active:scale-95",
+                                                "h-14 flex flex-col items-center justify-center gap-1.5 rounded-xl transition-all border-2 active:scale-95 shadow-sm",
                                                 watchMethod === m.id 
                                                     ? "border-primary bg-primary/5 text-primary" 
-                                                    : "border-transparent bg-muted/40 text-muted-foreground"
+                                                    : "border-slate-100 bg-slate-50 text-slate-400"
                                             )}
                                             onClick={() => {
                                                 form.setValue('paymentMethod', m.id);
@@ -402,46 +397,46 @@ export default function NewSalePage() {
                                                 else form.setValue('paymentCurrency', 'VES');
                                             }}
                                         >
-                                            <m.icon className={cn("h-3.5 w-3.5", watchMethod === m.id ? m.color : "opacity-40")} />
-                                            <span className="text-[7px] font-black uppercase">{m.id}</span>
+                                            <m.icon className={cn("h-5 w-5", watchMethod === m.id ? m.color : "opacity-40")} />
+                                            <span className="text-[8px] font-black uppercase tracking-tight">{m.id}</span>
                                         </button>
                                     ))}
                                 </div>
                             </div>
 
-                            <div className="bg-muted/20 rounded-2xl p-3 border-2 border-dashed border-border/50">
+                            <div className="bg-slate-50 rounded-2xl p-4 border-2 border-dashed border-slate-200">
                                 {watchMethod === 'Pago Móvil' ? (
-                                    <div className="flex gap-3 animate-in fade-in">
-                                        <div className="bg-white p-1 rounded-lg border-2 shadow-sm shrink-0 flex items-center justify-center w-[100px] h-[100px]">
+                                    <div className="flex gap-4 animate-in fade-in">
+                                        <div className="bg-white p-1 rounded-xl border-2 border-slate-100 shadow-md shrink-0 flex items-center justify-center w-[110px] h-[110px]">
                                              {qrString ? (
                                                 <img 
                                                     src={`https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(qrString)}`} 
                                                     alt="QR" className="w-full h-full"
                                                 />
-                                             ) : <div className="text-[7px] text-center p-1 font-bold">Sin QR</div>}
+                                             ) : <div className="text-[8px] text-center p-2 font-bold opacity-30">Sin QR</div>}
                                         </div>
-                                        <div className="flex-1 space-y-1.5">
-                                            <div className="bg-primary/10 p-1.5 rounded-lg">
-                                                <p className="text-[7px] font-black uppercase text-primary">A cobrar</p>
-                                                <p className="text-base font-black leading-none">Bs. {formatCurrency(totals.ves)}</p>
+                                        <div className="flex-1 space-y-2">
+                                            <div className="bg-primary/10 p-2 rounded-xl border-l-4 border-primary">
+                                                <p className="text-[8px] font-black uppercase text-primary leading-none">Neto a Liquidar</p>
+                                                <p className="text-xl font-black leading-none mt-1">Bs. {formatCurrency(totals.ves)}</p>
                                             </div>
                                             <Input 
-                                                placeholder="Ref. (últimos 6)" 
-                                                className="h-8 text-[10px] font-bold bg-white"
+                                                placeholder="Ref. Confirmación" 
+                                                className="h-10 text-[11px] font-black bg-white border-2 border-slate-100"
                                                 {...form.register('referenceNumber')}
                                             />
                                         </div>
                                     </div>
                                 ) : allowsChange ? (
-                                    <div className="space-y-3">
-                                        <div className="flex gap-1.5">
+                                    <div className="space-y-4">
+                                        <div className="flex gap-2">
                                             {['USD', 'VES', 'COP'].map((curr: any) => (
                                                 <button 
                                                     key={curr}
                                                     type="button"
                                                     className={cn(
-                                                        "flex-1 h-7 rounded-lg font-black text-[9px] border-2",
-                                                        watchCurrency === curr ? "bg-white border-primary text-primary" : "bg-transparent border-transparent opacity-40"
+                                                        "flex-1 h-9 rounded-xl font-black text-[10px] border-2 transition-all shadow-sm",
+                                                        watchCurrency === curr ? "bg-white border-primary text-primary" : "bg-slate-100 border-transparent opacity-40"
                                                     )}
                                                     onClick={() => form.setValue('paymentCurrency', curr)}
                                                 >
@@ -449,30 +444,30 @@ export default function NewSalePage() {
                                                 </button>
                                             ))}
                                         </div>
-                                        <div className="grid grid-cols-2 gap-2">
+                                        <div className="grid grid-cols-2 gap-4">
                                             <div className="space-y-1">
-                                                <Label className="text-[8px] font-black uppercase opacity-50">Recibido</Label>
+                                                <Label className="text-[9px] font-black uppercase opacity-60 ml-1">Monto Recibido</Label>
                                                 <Input 
                                                     type="number" 
-                                                    className="h-10 text-xl font-black bg-white rounded-xl border-2" 
+                                                    className="h-12 text-2xl font-black bg-white rounded-xl border-2" 
                                                     {...form.register('amountReceived')}
                                                 />
                                             </div>
-                                            <div className={cn("rounded-xl p-2 flex flex-col justify-center", change > 0 ? "bg-green-600 text-white" : "bg-muted text-muted-foreground/30")}>
-                                                <span className="text-[7px] font-black uppercase">Vuelto</span>
-                                                <span className="text-base font-black leading-none">
+                                            <div className={cn("rounded-xl p-3 flex flex-col justify-center border-2 shadow-inner", change > 0 ? "bg-emerald-600 border-emerald-700 text-white" : "bg-slate-100 border-slate-200 text-slate-300")}>
+                                                <span className="text-[9px] font-black uppercase leading-none mb-1 opacity-80">Vuelto</span>
+                                                <span className="text-lg md:text-xl font-black leading-none tracking-tighter">
                                                     {watchCurrency === 'USD' ? '$' : ''} {formatCurrency(change)}
                                                 </span>
                                             </div>
                                         </div>
                                     </div>
                                 ) : (
-                                    <div className="flex flex-col items-center gap-2 py-2">
-                                        <ShieldCheck className="h-6 w-6 text-primary opacity-40" />
-                                        <p className="text-[9px] font-black uppercase">Liquidación {watchMethod}</p>
+                                    <div className="flex flex-col items-center gap-3 py-3">
+                                        <div className="p-3 bg-primary/10 rounded-full"><ShieldCheck className="h-8 w-8 text-primary" /></div>
+                                        <p className="text-[10px] font-black uppercase text-slate-600">Validación de Transacción {watchMethod}</p>
                                         <Input 
-                                            placeholder="Nº Referencia" 
-                                            className="h-9 text-xs text-center font-bold bg-white"
+                                            placeholder="Nº de Referencia / Ticket" 
+                                            className="h-11 text-sm text-center font-black bg-white border-2 border-slate-200 rounded-xl"
                                             {...form.register('referenceNumber')}
                                         />
                                     </div>
@@ -480,15 +475,15 @@ export default function NewSalePage() {
                             </div>
                         </CardContent>
 
-                        <div className="p-3 bg-muted/20 border-t">
+                        <div className="p-4 bg-slate-100 border-t-2 border-slate-200">
                              <Button 
                                 type="button"
                                 onClick={handleFinalizeSale}
                                 disabled={isSubmitting || watchItems.length === 0}
-                                className="w-full h-14 text-base font-black uppercase shadow-xl rounded-2xl"
+                                className="w-full h-16 text-lg font-black uppercase shadow-2xl rounded-2xl bg-primary hover:bg-primary/90 transition-all hover:scale-[1.02] active:scale-95"
                             >
-                                {isSubmitting ? <Loader2 className="animate-spin mr-2 h-5 w-5" /> : <Printer className="mr-2 h-5 w-5" />}
-                                CERRAR VENTA (F4)
+                                {isSubmitting ? <Loader2 className="animate-spin mr-2 h-7 w-7" /> : <Printer className="mr-3 h-7 w-7" />}
+                                CERRAR Y FACTURAR (F4)
                             </Button>
                         </div>
                     </Card>

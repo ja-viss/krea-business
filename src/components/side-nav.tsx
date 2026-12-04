@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -57,10 +56,8 @@ export function SideNav() {
     // 2. Ocultar links globales para usuarios de tienda
     if (link.isGlobal) return false;
 
-    // 3. Verificar si el cargo del usuario tiene permiso para este link
-    // Si el usuario es "Administrador Principal", tiene acceso a todo lo que no sea Global
+    // 3. REGLA MAESTRA: El Administrador Principal de la empresa VE TODO lo que no sea Global
     if (userRole === 'Administrador Principal') {
-        // Solo verificamos módulos si no es Admin Principal (el Admin ve todo)
         return true;
     }
 
@@ -68,7 +65,7 @@ export function SideNav() {
     const hasRoleAccess = link.roles.includes(userRole || '');
     if (!hasRoleAccess) return false;
 
-    // 5. Validar Feature Flags de la empresa
+    // 5. Validar Feature Flags de la empresa (Si el módulo está apagado a nivel raíz)
     if (link.moduleKey && enabledModules) {
         if (enabledModules[link.moduleKey] === false) return false;
     }

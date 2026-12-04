@@ -43,6 +43,7 @@ export function ProductSearch({ onProductSelect, inputRef }: ProductSearchProps)
       setLoading(true);
       try {
         const storeId = localStorage.getItem('storeId');
+        // Optimización: Usar endpoint de búsqueda rápida si existe, sino el general filtrado
         const response = await fetch(`/api/products?storeId=${storeId}&search=${encodeURIComponent(searchQuery)}`);
         if (response.ok) {
           const data = await response.json();
@@ -58,6 +59,7 @@ export function ProductSearch({ onProductSelect, inputRef }: ProductSearchProps)
       }
     };
 
+    // Debounce ultra-rápido de 100ms para una sensación instantánea
     const debounce = setTimeout(fetchProducts, 100);
     return () => clearTimeout(debounce);
   }, [query]);
@@ -79,6 +81,8 @@ export function ProductSearch({ onProductSelect, inputRef }: ProductSearchProps)
     setQuery('');
     setResults([]);
     setMultiplier(1);
+    // Devolver foco al input para escaneo continuo
+    inputRef?.current?.focus();
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -104,7 +108,7 @@ export function ProductSearch({ onProductSelect, inputRef }: ProductSearchProps)
                 ref={inputRef}
                 placeholder="Escanea o busca producto (ej: 12*Harina)..."
                 className={cn(
-                    "h-12 text-lg font-bold transition-all border-none focus-visible:ring-0 italic",
+                    "h-12 text-lg font-bold transition-all border-2 border-slate-200 focus:border-primary shadow-sm",
                     multiplier > 1 ? "pl-16" : "pl-10"
                 )}
                 value={query}
@@ -121,39 +125,42 @@ export function ProductSearch({ onProductSelect, inputRef }: ProductSearchProps)
       </div>
 
       {(results.length > 0) && (
-        <div className="absolute top-full mt-2 w-full rounded-2xl border-2 bg-white shadow-3xl z-[100] overflow-hidden animate-in fade-in slide-in-from-top-2">
-          <ul className="max-h-64 overflow-y-auto">
+        <div className="absolute top-full mt-2 w-full rounded-2xl border-4 border-black bg-white shadow-[0_20px_50px_rgba(0,0,0,0.2)] z-[120] overflow-hidden animate-in fade-in slide-in-from-top-2">
+          <ul className="max-h-80 overflow-y-auto">
             {results.map((product, idx) => (
               <li
                 key={String(product._id)}
                 className={cn(
-                    "p-3 border-b last:border-0 cursor-pointer flex justify-between items-center transition-all",
-                    idx === 0 ? "bg-slate-50 border-l-4 border-l-primary" : "hover:bg-slate-50"
+                    "p-4 border-b last:border-0 cursor-pointer flex justify-between items-center transition-all",
+                    idx === 0 ? "bg-slate-50 border-l-[6px] border-l-primary" : "hover:bg-slate-50"
                 )}
                 onClick={() => handleSelect(product)}
               >
                 <div className='flex items-center gap-4'>
-                    <div className='h-12 w-12 rounded-xl bg-slate-100 relative overflow-hidden shrink-0 border'>
+                    <div className='h-14 w-14 rounded-xl bg-slate-100 relative overflow-hidden shrink-0 border-2'>
                         {product.imageUrl ? (
-                            <Image src={product.imageUrl} alt={product.name} fill className="object-cover" sizes="48px" unoptimized />
+                            <Image src={product.imageUrl} alt={product.name} fill className="object-cover" sizes="56px" unoptimized />
                         ) : (
                             <div className='flex h-full w-full items-center justify-center opacity-20'>
-                                <Package className='h-6 w-6' />
+                                <Package className='h-7 w-7' />
                             </div>
                         )}
                     </div>
                     <div className='flex flex-col'>
-                        <span className="font-black uppercase text-xs leading-tight line-clamp-1 text-slate-800">{product.name}</span>
-                        <div className="flex items-center gap-2 mt-0.5">
-                            <span className="text-[9px] text-muted-foreground font-mono uppercase">
-                                Stock: <span className={cn("font-bold", product.stock < product.minStock ? "text-red-500" : "text-green-600")}>{product.stock}</span>
+                        <span className="font-black uppercase text-[13px] leading-tight line-clamp-1 text-slate-900">{product.name}</span>
+                        <div className="flex items-center gap-3 mt-1">
+                            <span className="text-[10px] text-muted-foreground font-mono uppercase">
+                                Stock: <span className={cn("font-black", product.stock < product.minStock ? "text-red-600" : "text-green-600")}>{product.stock}</span>
                             </span>
-                            <span className="text-[9px] font-black bg-muted px-1.5 rounded uppercase">{product.category}</span>
+                            <Badge variant="outline" className="text-[9px] font-black bg-muted px-2 py-0 h-4 uppercase">{product.category}</Badge>
                         </div>
                     </div>
                 </div>
                 <div className='text-right shrink-0'>
-                    <span className='font-black text-slate-900 text-sm'>Bs. {product.price.toLocaleString('es-VE')}</span>
+                    <div className='flex flex-col items-end'>
+                        <span className='font-black text-black text-lg tracking-tighter'>Bs. {product.price.toLocaleString('es-VE', { minimumFractionDigits: 2 })}</span>
+                        <span className='text-[9px] font-bold text-muted-foreground uppercase opacity-60'>P.V.P</span>
+                    </div>
                 </div>
               </li>
             ))}
