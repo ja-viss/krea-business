@@ -135,7 +135,7 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
     const payment = sale.payments && sale.payments.length > 0 ? sale.payments[0] : null;
     
     return (
-        <div className="fixed inset-0 z-[100] bg-slate-100 flex flex-col overflow-y-auto print:bg-white print:static print:inset-auto" style={{ fontFamily: 'Arial, sans-serif' }}>
+        <div className="fixed inset-0 z-[100] bg-slate-100 flex flex-col overflow-y-auto print:bg-white print:static print:inset-auto print:h-auto" style={{ fontFamily: 'Arial, sans-serif' }}>
             
             <div className="w-full bg-white border-b-2 border-black px-4 h-16 flex items-center justify-between shrink-0 print:hidden sticky top-0 z-50 shadow-md">
                 <Button variant="ghost" onClick={() => router.push('/sales')} className="font-black text-[11px] uppercase text-black px-3 border-2 border-transparent hover:border-black rounded-xl">
@@ -157,11 +157,11 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
                 </div>
             </div>
 
-            <main className="flex-1 p-2 flex justify-center items-start print:p-0 print:block">
-                {/* TICKET MAESTRO ULTRA COMPACTO - OPTIMIZADO PARA AHORRO DE PAPEL Y SIN MÁRGENES LATERALES */}
+            <main className="flex-1 p-2 flex justify-center items-start print:p-0 print:block print:w-full print:h-auto">
+                {/* TICKET MAESTRO ULTRA COMPACTO - OPTIMIZADO PARA AHORRO DE PAPEL */}
                 <Card 
                     ref={ticketRef}
-                    className="w-[280px] p-3 pt-1 border-[4px] border-black shadow-2xl print:shadow-none print:p-0 print:w-full print:border-none bg-white text-black rounded-none mx-auto print:mx-0 print:ml-0 overflow-visible"
+                    className="w-[280px] p-3 pt-1 border-[4px] border-black shadow-2xl print:shadow-none print:p-0 print:w-full print:border-none bg-white text-black rounded-none mx-auto print:mx-0 print:ml-0 overflow-visible print:h-auto"
                     style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}
                 >
                     
@@ -220,7 +220,7 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
                         </div>
                     </div>
 
-                    {/* TOTALES Y PAGO - ESTRUCTURA REFORZADA */}
+                    {/* TOTALES Y PAGO */}
                     <div className="pt-1 border-t-2 border-black px-1 leading-tight space-y-0.5">
                         <div className="flex justify-between items-center text-[9px] font-black uppercase">
                             <span>SUBTOTAL</span>
@@ -233,13 +233,11 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
                             </div>
                         )}
                         
-                        {/* TOTAL COMPACTO */}
                         <div className="flex justify-between items-center py-1.5 bg-black text-white px-2 mt-1">
                             <span className="text-[12px] font-black uppercase italic tracking-widest">TOTAL</span>
                             <span className="text-[20px] font-black tracking-tighter leading-none">Bs. {formatCurrency(sale.totalAmount)}</span>
                         </div>
 
-                        {/* DETALLE DE PAGO Y VUELTO */}
                         {payment && (
                             <div className="pt-1 border-t border-dashed border-black mt-1 space-y-0.5">
                                 <div className="flex justify-between items-center text-[9px] font-black uppercase">
@@ -255,7 +253,6 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
                             </div>
                         )}
 
-                        {/* REFERENCIA USD COMPACTA */}
                         <div className="pt-1 border-t border-dotted border-black mt-1">
                             <div className="flex justify-between items-center opacity-70">
                                 <span className="text-[8px] font-black uppercase">REF. USD (BCV):</span>
@@ -265,15 +262,13 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
                         </div>
                     </div>
 
-                    {/* PIE DE PÁGINA MÍNIMO */}
-                    <div className="mt-2 text-center border-t border-black pt-1 pb-0.5">
-                        <div className="border border-black p-1 mb-1">
-                            <p className="text-[8px] font-black uppercase leading-tight italic">
-                                SIN VALOR FISCAL (NOTA DE ENTREGA)
-                            </p>
-                        </div>
-                        <p className="text-[8px] font-black uppercase">*** GRACIAS ***</p>
-                        <div className="flex items-center justify-center gap-1 mt-1 opacity-30">
+                    {/* PIE DE PÁGINA MÍNIMO - SIN RECUADROS GRUESOS */}
+                    <div className="mt-2 text-center border-t border-black pt-2 pb-0">
+                        <p className="text-[8px] font-black uppercase leading-tight italic mb-1">
+                            SIN VALOR FISCAL (NOTA DE ENTREGA)
+                        </p>
+                        <p className="text-[9px] font-black uppercase tracking-widest mt-1">*** GRACIAS ***</p>
+                        <div className="flex items-center justify-center gap-1 mt-2 opacity-20">
                             <ShieldCheck className="h-2 w-2" />
                             <p className="text-[6px] font-black uppercase tracking-[0.2em]">KREA V2.2</p>
                         </div>
@@ -287,11 +282,13 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
                         margin: 0 !important; 
                         size: auto; 
                     }
-                    body { 
+                    html, body { 
                         background: white !important; 
                         padding: 0 !important; 
                         margin: 0 !important; 
                         width: 100% !important;
+                        height: auto !important;
+                        overflow: visible !important;
                         -webkit-print-color-adjust: exact;
                         color: black !important;
                     }
@@ -302,7 +299,11 @@ export default function InvoicePage({ params }: { params: Promise<{ saleId: stri
                         padding: 0 !important; 
                         margin: 0 !important; 
                         width: 100% !important; 
+                        height: auto !important;
                         display: block !important;
+                    }
+                    .fixed, .sticky {
+                        position: relative !important;
                     }
                 }
             `}</style>
